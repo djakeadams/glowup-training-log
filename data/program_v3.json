@@ -1,0 +1,187 @@
+{
+  "id": "fall2026-v3",
+  "name": "Fall 2026 Program v3 — Fitbod Format",
+  "start": "2026-11-09",
+  "weeks": 4,
+  "deloadWeek": 4,
+  "gates": [
+    "BP gate: exhale on every rep, no held-breath lifts, no grinders, rep floor of 6 on the focus lift. NO7 on hold. No ibuprofen/naproxen.",
+    "Neck gate (weeks 1–2): no overhead press, upright row, shrug, front squat, bent-over barbell row, T-bar row, lateral raise. Rows chest-supported only, 30% lighter.",
+    "Hematocrit gate: zone 2 only. 1 L water on waking, 0.5 L before every session."
+  ],
+  "days": [
+    {
+      "weekday": 1,
+      "name": "Lower A — Quad Focus",
+      "blocks": [
+        { "type": "warmup", "title": "Warm-up", "exercises": [
+          { "name": "Bike / incline walk", "sets": 1, "reps": "5 min", "timed": true },
+          { "name": "Dead Bug", "sets": 2, "reps": 8, "bodyweight": true },
+          { "name": "Bodyweight Squat", "sets": 2, "reps": 10, "bodyweight": true }
+        ]},
+        { "type": "focus", "title": "Focus Exercise", "exercises": [
+          { "name": "Hack Squat", "sets": 4, "repMin": 6, "repMax": 8, "rest": 150, "start": 330, "increment": 10, "note": "Exhale on the drive. No held breath, no grinders. Add 10 lb when all 4 sets hit 8." }
+        ]},
+        { "type": "superset", "title": "Superset 1", "rounds": 3, "exercises": [
+          { "name": "Machine Leg Press (feet mid)", "sets": 3, "repMin": 10, "repMax": 12, "start": 260, "increment": 10, "note": "Tempo 3-1-1." },
+          { "name": "Seated Leg Curl", "sets": 3, "repMin": 10, "repMax": 12, "rest": 90, "start": 110, "increment": 5 }
+        ]},
+        { "type": "superset", "title": "Superset 2", "rounds": 3, "exercises": [
+          { "name": "Step-Up (DBs at sides)", "sets": 3, "repMin": 8, "repMax": 10, "perSide": true, "start": 30, "increment": 5, "note": "DBs at sides only — nothing on the traps." },
+          { "name": "Barbell Hip Thrust", "sets": 3, "repMin": 10, "repMax": 12, "rest": 90, "start": 180, "increment": 10, "note": "Pause 1 s at the top." }
+        ]},
+        { "type": "superset", "title": "Superset 3", "rounds": 3, "exercises": [
+          { "name": "Leg Extension", "sets": 3, "repMin": 12, "repMax": 15, "start": 100, "increment": 10, "note": "2 s lowering." },
+          { "name": "Standing Calf Raise", "sets": 3, "repMin": 12, "repMax": 15, "rest": 60, "start": 100, "increment": 10 }
+        ]},
+        { "type": "core", "title": "Core", "exercises": [
+          { "name": "Dead Bug", "sets": 3, "reps": 8, "perSide": true, "bodyweight": true },
+          { "name": "RKC Plank", "sets": 3, "reps": "15 s", "timed": true, "rest": 45 }
+        ]},
+        { "type": "cooldown", "title": "Cooldown", "exercises": [
+          { "name": "Incline walk, easy (zone 2)", "sets": 1, "reps": "10 min", "timed": true }
+        ]}
+      ]
+    },
+    {
+      "weekday": 2,
+      "name": "Upper A — Push Focus",
+      "blocks": [
+        { "type": "warmup", "title": "Warm-up", "exercises": [
+          { "name": "Bike", "sets": 1, "reps": "5 min", "timed": true },
+          { "name": "Band Pull-Apart", "sets": 2, "reps": 15, "bodyweight": true },
+          { "name": "Chin Tucks", "sets": 1, "reps": 10, "bodyweight": true },
+          { "name": "Push-Up", "sets": 2, "reps": 8, "bodyweight": true }
+        ]},
+        { "type": "focus", "title": "Focus Exercise", "exercises": [
+          { "name": "Hammer Strength Decline Chest Press", "sets": 4, "repMin": 6, "repMax": 8, "rest": 150, "start": 45, "increment": 5, "unitNote": "per side", "note": "Feet flat, no bridging, breathe out on the press. Add 5/side when 4×8 is clean." }
+        ]},
+        { "type": "superset", "title": "Superset 1", "rounds": 3, "exercises": [
+          { "name": "Chest-Supported Row", "sets": 3, "repMin": 10, "repMax": 12, "start": 80, "increment": 5, "note": "Chest on the pad. Set ends the moment the neck joins in." },
+          { "name": "Cable Crossover Fly", "sets": 3, "repMin": 12, "repMax": 15, "rest": 90, "start": 27.5, "increment": 2.5 }
+        ]},
+        { "type": "superset", "title": "Superset 2", "rounds": 3, "exercises": [
+          { "name": "Neutral-Grip Lat Pulldown", "sets": 3, "repMin": 10, "repMax": 12, "start": 120, "increment": 10, "note": "Elbows to ribs." },
+          { "name": "Cable Triceps Pushdown", "sets": 3, "repMin": 12, "repMax": 15, "rest": 90, "start": 55, "increment": 5 }
+        ]},
+        { "type": "superset", "title": "Superset 3", "rounds": 3, "exercises": [
+          { "name": "Band Pull-Apart", "sets": 3, "repMin": 15, "repMax": 20, "bodyweight": true, "note": "Replaces face pull for 2 weeks." },
+          { "name": "Cable Biceps Curl", "sets": 3, "repMin": 12, "repMax": 15, "rest": 60, "start": 55, "increment": 5 }
+        ]},
+        { "type": "core", "title": "Core", "exercises": [
+          { "name": "Cable Crunch", "sets": 3, "repMin": 10, "repMax": 12, "start": 88, "increment": 5 },
+          { "name": "Pallof Press", "sets": 3, "reps": 10, "perSide": true, "start": 30, "increment": 5, "rest": 45 }
+        ]},
+        { "type": "cooldown", "title": "Cooldown", "exercises": [
+          { "name": "Incline walk, easy (zone 2)", "sets": 1, "reps": "10 min", "timed": true }
+        ]}
+      ]
+    },
+    {
+      "weekday": 3,
+      "name": "Zone 2 + Mobility",
+      "cardio": true,
+      "blocks": [
+        { "type": "cardio", "title": "Zone 2", "exercises": [
+          { "name": "Incline walk / bike / outdoor walk — HR 110–125", "sets": 1, "reps": "35–40 min", "timed": true, "note": "Full-sentence pace. Not intervals." }
+        ]},
+        { "type": "mobility", "title": "Neck protocol + mobility", "exercises": [
+          { "name": "Heat 10 min → chin tucks 10 → levator stretch 3×30 s/side → lacrosse ball upper trap 2 min", "sets": 1, "reps": "—", "bodyweight": true },
+          { "name": "Couch stretch 2×60 s/side → 90/90 hip 2×60 s/side", "sets": 1, "reps": "—", "bodyweight": true },
+          { "name": "Hotworx (optional, after)", "sets": 1, "reps": "—", "bodyweight": true, "optional": true }
+        ]}
+      ]
+    },
+    {
+      "weekday": 4,
+      "name": "Lower B — Hinge Focus",
+      "blocks": [
+        { "type": "warmup", "title": "Warm-up", "exercises": [
+          { "name": "Bike", "sets": 1, "reps": "5 min", "timed": true },
+          { "name": "Dead Bug", "sets": 2, "reps": 8, "bodyweight": true },
+          { "name": "Bodyweight RDL", "sets": 2, "reps": 10, "bodyweight": true },
+          { "name": "Couch Stretch", "sets": 1, "reps": "60 s/side", "timed": true }
+        ]},
+        { "type": "focus", "title": "Focus Exercise", "exercises": [
+          { "name": "Dumbbell Romanian Deadlift", "sets": 4, "repMin": 6, "repMax": 8, "rest": 150, "start": 70, "increment": 5, "unitNote": "per dumbbell", "note": "Weeks 1–2. Trap-bar deadlift from week 3 only if neck and BP are cleared (start 225, breathe-through loads)." }
+        ]},
+        { "type": "superset", "title": "Superset 1", "rounds": 3, "exercises": [
+          { "name": "Bulgarian Split Squat (DBs at sides)", "sets": 3, "repMin": 8, "repMax": 10, "perSide": true, "start": 30, "increment": 5 },
+          { "name": "Seated Leg Curl", "sets": 3, "repMin": 12, "repMax": 15, "rest": 90, "start": 95, "increment": 5, "note": "Lighter than Monday." }
+        ]},
+        { "type": "superset", "title": "Superset 2", "rounds": 3, "exercises": [
+          { "name": "Barbell Hip Thrust", "sets": 3, "repMin": 10, "repMax": 12, "start": 180, "increment": 10 },
+          { "name": "Back Extension (45°)", "sets": 3, "repMin": 10, "repMax": 12, "rest": 90, "bodyweight": true, "note": "Hold a plate when 3×12 is easy." }
+        ]},
+        { "type": "superset", "title": "Superset 3", "rounds": 3, "exercises": [
+          { "name": "Machine Leg Press (feet high)", "sets": 3, "repMin": 12, "repMax": 15, "start": 220, "increment": 10 },
+          { "name": "Walking Lunge", "sets": 3, "repMin": 8, "repMax": 10, "perSide": true, "rest": 60, "bodyweight": true }
+        ]},
+        { "type": "core", "title": "Core", "exercises": [
+          { "name": "Landmine Rotation", "sets": 3, "reps": 10, "perSide": true, "start": 27.5, "increment": 2.5 },
+          { "name": "Ab Rollout", "sets": 3, "repMin": 6, "repMax": 8, "bodyweight": true, "rest": 45 }
+        ]},
+        { "type": "cooldown", "title": "Cooldown", "exercises": [
+          { "name": "Incline walk, easy (zone 2)", "sets": 1, "reps": "10 min", "timed": true }
+        ]}
+      ]
+    },
+    {
+      "weekday": 5,
+      "name": "Upper B — Pull Focus",
+      "blocks": [
+        { "type": "warmup", "title": "Warm-up", "exercises": [
+          { "name": "Bike", "sets": 1, "reps": "5 min", "timed": true },
+          { "name": "Band Pull-Apart", "sets": 2, "reps": 15, "bodyweight": true },
+          { "name": "Chin Tucks", "sets": 1, "reps": 10, "bodyweight": true },
+          { "name": "Scap Push-Up", "sets": 2, "reps": 10, "bodyweight": true }
+        ]},
+        { "type": "focus", "title": "Focus Exercise", "exercises": [
+          { "name": "Hammer Strength High Row", "sets": 4, "repMin": 8, "repMax": 8, "rest": 150, "start": 70, "increment": 5, "unitNote": "per side", "note": "Chest on the pad. Add 5/side when 4×8 is clean with the neck quiet." }
+        ]},
+        { "type": "superset", "title": "Superset 1", "rounds": 3, "exercises": [
+          { "name": "Incline Dumbbell Press", "sets": 3, "repMin": 10, "repMax": 12, "start": 50, "increment": 5, "unitNote": "per dumbbell" },
+          { "name": "Machine Preacher Curl", "sets": 3, "repMin": 12, "repMax": 15, "rest": 90, "start": 60, "increment": 5 }
+        ]},
+        { "type": "superset", "title": "Superset 2", "rounds": 3, "exercises": [
+          { "name": "Neutral-Grip Lat Pulldown", "sets": 3, "repMin": 10, "repMax": 12, "start": 130, "increment": 10 },
+          { "name": "Dumbbell Skullcrusher (lying)", "sets": 3, "repMin": 12, "repMax": 15, "rest": 90, "start": 20, "increment": 2.5, "unitNote": "per dumbbell" }
+        ]},
+        { "type": "superset", "title": "Superset 3", "rounds": 3, "exercises": [
+          { "name": "Cable Crossover Fly (low-to-high)", "sets": 3, "repMin": 12, "repMax": 15, "start": 27.5, "increment": 2.5 },
+          { "name": "Reverse Fly Machine (light)", "sets": 3, "repMin": 15, "repMax": 20, "rest": 60, "start": 40, "increment": 5, "note": "Skip if the neck is unhappy." }
+        ]},
+        { "type": "core", "title": "Core", "exercises": [
+          { "name": "Decline Crunch", "sets": 3, "repMin": 10, "repMax": 15, "bodyweight": true, "note": "Hands on chest." },
+          { "name": "Side Plank", "sets": 3, "reps": "30 s", "perSide": true, "timed": true, "rest": 45 }
+        ]},
+        { "type": "cooldown", "title": "Cooldown", "exercises": [
+          { "name": "Incline walk, easy (zone 2)", "sets": 1, "reps": "10 min", "timed": true }
+        ]}
+      ]
+    },
+    {
+      "weekday": 6,
+      "name": "Zone 2 + Weekly Numbers",
+      "cardio": true,
+      "blocks": [
+        { "type": "cardio", "title": "Zone 2", "exercises": [
+          { "name": "Outdoor walk / incline treadmill — HR 110–125", "sets": 1, "reps": "40 min", "timed": true }
+        ]},
+        { "type": "mobility", "title": "Weekly numbers", "exercises": [
+          { "name": "Log weight (7-day avg), waist, BP readings, sleep — Scoreboard tab", "sets": 1, "reps": "—", "bodyweight": true }
+        ]}
+      ]
+    },
+    {
+      "weekday": 0,
+      "name": "Rest",
+      "rest": true,
+      "blocks": [
+        { "type": "mobility", "title": "Rest day", "exercises": [
+          { "name": "Heat / sauna optional. Neck protocol twice.", "sets": 1, "reps": "—", "bodyweight": true }
+        ]}
+      ]
+    }
+  ]
+}
