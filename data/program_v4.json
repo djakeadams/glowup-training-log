@@ -1,0 +1,1558 @@
+{
+  "id": "winter2027-v4-golf",
+  "name": "Winter 2027 Program v4.1 — Golf-First (TPI-screened)",
+  "start": "2027-01-04",
+  "weeks": 4,
+  "deloadWeek": 4,
+  "gates": [
+    "Hematocrit gate: zone 2 only for cardio until a hydrated CBC confirms ≤ 50%. Med-ball throws and swings are power work, not cardio — they stay.",
+    "Breathe-through rule on every heavy lift: exhale on the effort, no grinders, rep floor of 5 on the focus lift.",
+    "Neck is cleared. If arm tingling or numbness returns with any rotation or overhead work, stop that movement, finish the session without it, and tell the spine doc."
+  ],
+  "addons": [
+    {
+      "id": "daily8",
+      "name": "Golf Mobility — Daily 8",
+      "category": "golf-mobility",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "mobility",
+          "title": "Daily 8",
+          "exercises": [
+            {
+              "name": "Pelvic Tilt in golf posture — slow 3-count each way",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "note": "RED: S-posture + 'shake-and-bake' tilt. Hands on hips, hinge to address, tilt the belt buckle up then down over a slow 3-count with the shoulders dead still. Smooth beats big. Finish each set holding neutral for 5 s."
+            },
+            {
+              "name": "Dead Bug with posterior tilt hold",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "S-posture fix: low back pressed flat the entire time, exhale as the leg extends. This is the anterior core that holds the pelvis neutral at address."
+            },
+            {
+              "name": "Half-Kneeling Hip Flexor Stretch + posterior tilt",
+              "sets": 1,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Squeeze the back glute, tuck the pelvis, then lean. Tight hip flexors pull you into S-posture; this lets the pelvis go neutral."
+            },
+            {
+              "name": "Single-Leg Balance in golf posture — eyes closed",
+              "sets": 3,
+              "reps": "20 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "RED: 0–5 s both sides. Golf posture, club across chest. Eyes closed; open them only to save it, then close again. Log your best hold each side in the weekly numbers. Target: 16 s."
+            },
+            {
+              "name": "Hip Airplanes (hand on wall → hands free)",
+              "sets": 1,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Single-leg hinge, open and close the pelvis over the stance leg. Balance and pelvic control in one drill."
+            },
+            {
+              "name": "Pelvis-Anchored Torso Rotation (hips against a wall or bench)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: torso rotation improves when the pelvis is held — so hold it. Hips pinned to the wall, club across chest, rotate the ribcage only. Equal both ways."
+            },
+            {
+              "name": "Wrist Hinge — radial/ulnar deviation with a club",
+              "sets": 2,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "note": "RED: both directions, both wrists. Hold a club by the grip, arm straight out, thumb up: hinge the clubhead toward the ceiling (radial), then toward the floor (ulnar), through the full range, slowly. Both hands. 10 each way."
+            },
+            {
+              "name": "Shoulder 90/90 External Rotation (band, light)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: ER 90° both sides, borderline. Elbow at shoulder height on a wall, rotate the forearm back. Gentle — the right side is the replaced shoulder; stay out of pain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full25",
+      "name": "Golf Mobility — Full 25",
+      "category": "golf-mobility",
+      "minutes": 25,
+      "blocks": [
+        {
+          "type": "mobility",
+          "title": "Daily 8",
+          "exercises": [
+            {
+              "name": "Pelvic Tilt in golf posture — slow 3-count each way",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "note": "RED: S-posture + 'shake-and-bake' tilt. Hands on hips, hinge to address, tilt the belt buckle up then down over a slow 3-count with the shoulders dead still. Smooth beats big. Finish each set holding neutral for 5 s."
+            },
+            {
+              "name": "Dead Bug with posterior tilt hold",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "S-posture fix: low back pressed flat the entire time, exhale as the leg extends. This is the anterior core that holds the pelvis neutral at address."
+            },
+            {
+              "name": "Half-Kneeling Hip Flexor Stretch + posterior tilt",
+              "sets": 1,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Squeeze the back glute, tuck the pelvis, then lean. Tight hip flexors pull you into S-posture; this lets the pelvis go neutral."
+            },
+            {
+              "name": "Single-Leg Balance in golf posture — eyes closed",
+              "sets": 3,
+              "reps": "20 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "RED: 0–5 s both sides. Golf posture, club across chest. Eyes closed; open them only to save it, then close again. Log your best hold each side in the weekly numbers. Target: 16 s."
+            },
+            {
+              "name": "Hip Airplanes (hand on wall → hands free)",
+              "sets": 1,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Single-leg hinge, open and close the pelvis over the stance leg. Balance and pelvic control in one drill."
+            },
+            {
+              "name": "Pelvis-Anchored Torso Rotation (hips against a wall or bench)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: torso rotation improves when the pelvis is held — so hold it. Hips pinned to the wall, club across chest, rotate the ribcage only. Equal both ways."
+            },
+            {
+              "name": "Wrist Hinge — radial/ulnar deviation with a club",
+              "sets": 2,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "note": "RED: both directions, both wrists. Hold a club by the grip, arm straight out, thumb up: hinge the clubhead toward the ceiling (radial), then toward the floor (ulnar), through the full range, slowly. Both hands. 10 each way."
+            },
+            {
+              "name": "Shoulder 90/90 External Rotation (band, light)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: ER 90° both sides, borderline. Elbow at shoulder height on a wall, rotate the forearm back. Gentle — the right side is the replaced shoulder; stay out of pain."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Balance",
+          "exercises": [
+            {
+              "name": "Single-Leg Balance on a foam pad — eyes open",
+              "sets": 2,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Unstable surface, eyes open. When 30 s is easy, close the eyes."
+            },
+            {
+              "name": "Single-Leg Stance Med-Ball Catch (partner or wall)",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Golf posture on one leg, catch and return a light ball. Balance under perturbation is what the swing actually demands."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Maintenance",
+          "exercises": [
+            {
+              "name": "Open Books (side-lying T-spine rotation)",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "90/90 Hip Switches",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "World's Greatest Stretch",
+              "sets": 1,
+              "reps": 5,
+              "repMin": 5,
+              "repMax": 5,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Pigeon / Figure-4",
+              "sets": 1,
+              "reps": "45 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Thoracic Extension over Foam Roller",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true
+            },
+            {
+              "name": "Facing-Wall Slides (lat reach)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true
+            },
+            {
+              "name": "Overhead Deep Squat Hold (club overhead)",
+              "sets": 1,
+              "reps": 5,
+              "repMin": 5,
+              "repMax": 5,
+              "bodyweight": true,
+              "note": "Your best test. Keep it."
+            },
+            {
+              "name": "Wrist / Forearm Extensor Stretch",
+              "sets": 1,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true
+            },
+            {
+              "name": "Crocodile Breathing (prone, belly to floor)",
+              "sets": 1,
+              "reps": "2 min",
+              "timed": true,
+              "bodyweight": true,
+              "note": "Slow nasal breathing into the lower back. The parasympathetic reset."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "screen": {
+    "date": "2026-12-28",
+    "instructor": "TPI certified (Dean Choate)",
+    "fitnessHandicap": 18,
+    "red": [
+      "Setup posture (S-posture)",
+      "Single-leg balance (0–5 s both sides, eyes closed)",
+      "Wrist hinge (radial + ulnar, both)"
+    ],
+    "yellow": [
+      "Pelvic tilt (control — shake-and-bake)",
+      "Torso rotation (improves with pelvis stabilized → lower-body stability)",
+      "90/90 shoulder ER (90° both, held in posture)"
+    ],
+    "green": [
+      "Pelvic rotation",
+      "Overhead deep squat (exceptional)",
+      "Toe touch",
+      "Lat test (>170° both)",
+      "Lower-quarter rotation",
+      "Seated trunk rotation (>45° both)",
+      "Bridge with leg extension",
+      "Cervical rotation (>70° both)",
+      "Forearm rotation",
+      "Wrist flexion/extension"
+    ]
+  },
+  "swingReport": {
+    "source": "Sportsbox AI, 12/28/26, PW, 5 swings",
+    "overall": 52,
+    "speed": 31,
+    "efficiency": 73,
+    "consistency": 51,
+    "clubSpeedMph": 80,
+    "keyFindings": [
+      "Wrist contribution 62% (+1.4 SD) — hands and arms make the speed; shoulders 8% (−1.8 SD)",
+      "Pelvis and chest turn speed low (−1.1 / −2.0 SD); arm speed −2.6 SD",
+      "Pelvis over-turns at top (−48°, +2.4 SD) with X-factor stretch of 1° — no separation",
+      "At impact: pelvis turn 20° (−2.5 SD), chest turn 11° (−4.0 SD), chest lift +1.0 in — hanging back, standing up, under-rotated",
+      "Address: chest side bend 5° (−3.3 SD), stance 17.1 in (narrow), chest turn 4° — too tall and square",
+      "Transition order pelvis 2 / chest 2 / arm 3 / club 4 — pelvis not leading; pelvis moves sway → lift → turn",
+      "Consistency: address 83, top 52, transition 43, impact 39 — setup repeatable, everything after it is not"
+    ]
+  },
+  "videos": {},
+  "days": [
+    {
+      "weekday": 1,
+      "name": "Golf Strength A — Hinge + Rotational Power",
+      "category": "golf-strength",
+      "addon": "daily8",
+      "blocks": [
+        {
+          "type": "warmup",
+          "title": "Warm-up",
+          "exercises": [
+            {
+              "name": "Bike",
+              "sets": 1,
+              "reps": "5 min",
+              "timed": true
+            },
+            {
+              "name": "Band Pull-Apart",
+              "sets": 2,
+              "reps": 15,
+              "repMin": 15,
+              "repMax": 15,
+              "bodyweight": true
+            },
+            {
+              "name": "Med-Ball Chest Pass (light, wall)",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "note": "Wake the system up."
+            }
+          ]
+        },
+        {
+          "type": "focus",
+          "title": "Focus Exercise",
+          "exercises": [
+            {
+              "name": "Trap-Bar Deadlift",
+              "sets": 4,
+              "repMin": 5,
+              "repMax": 6,
+              "rest": 150,
+              "start": 225,
+              "increment": 10,
+              "note": "Neck cleared — this is back. Breathe out on the drive, no grinders, rep floor of 5. Add 10 lb when 4×6 is clean. This is the golf-strength lift: hinge, posterior chain, ground force. S-posture cue: ribs down, pelvis neutral at the top — do not finish in an arch."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 1 — Power",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Med-Ball Rotational Throw (split stance, wall)",
+              "sets": 3,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "perSide": true,
+              "start": 10,
+              "increment": 2,
+              "note": "Sportsbox: pelvis turn speed low, chest turn speed low, wrists doing 62% of the work. Start every throw with the lead hip — pelvis, then chest, arms last. Finish posted on the lead leg, chest facing the wall. Max intent, full rest."
+            },
+            {
+              "name": "Rear-Foot-Elevated Split Squat",
+              "sets": 3,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "perSide": true,
+              "rest": 90,
+              "start": 30,
+              "increment": 5,
+              "unitNote": "per dumbbell"
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 2 — Chop + Single-leg hinge",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Cable Chop (high-to-low, half-kneeling)",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "perSide": true,
+              "start": 40,
+              "increment": 5,
+              "note": "Arms stay long, ribs rotate, hips still. Then the standing version in week 3: finish with the chest fully turned to the target — the swing report has your chest turn at impact 4 SD below tour."
+            },
+            {
+              "name": "Single-Leg Romanian Deadlift (DB)",
+              "sets": 3,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "perSide": true,
+              "rest": 90,
+              "start": 35,
+              "increment": 5,
+              "unitNote": "per dumbbell",
+              "note": "Hip airplane with a weight. Slow."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 3 — Anti-rotation + Pull",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Pallof Press with Rotation",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "perSide": true,
+              "start": 30,
+              "increment": 5,
+              "note": "Press out, rotate away from the stack, return. Core resists, then drives."
+            },
+            {
+              "name": "Half-Kneeling Single-Arm Lat Pulldown",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "perSide": true,
+              "rest": 60,
+              "start": 60,
+              "increment": 5,
+              "note": "Lat strength for the lead arm in the downswing."
+            }
+          ]
+        },
+        {
+          "type": "core",
+          "title": "Core",
+          "exercises": [
+            {
+              "name": "Dead Bug with Band",
+              "sets": 3,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Side Plank + Hip Abduction",
+              "sets": 3,
+              "reps": "20 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "rest": 45
+            }
+          ]
+        },
+        {
+          "type": "cooldown",
+          "title": "Cooldown",
+          "exercises": [
+            {
+              "name": "Incline walk, easy (zone 2)",
+              "sets": 1,
+              "reps": "10 min",
+              "timed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekday": 2,
+      "name": "Upper — Push + Pull",
+      "category": "lift",
+      "blocks": [
+        {
+          "type": "warmup",
+          "title": "Warm-up",
+          "exercises": [
+            {
+              "name": "Bike",
+              "sets": 1,
+              "reps": "5 min",
+              "timed": true
+            },
+            {
+              "name": "Band Pull-Apart",
+              "sets": 2,
+              "reps": 15,
+              "repMin": 15,
+              "repMax": 15,
+              "bodyweight": true
+            },
+            {
+              "name": "Facing-Wall Slides",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true
+            },
+            {
+              "name": "Wrist Hinge with a club (radial/ulnar)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true
+            },
+            {
+              "name": "Push-Up",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true
+            }
+          ]
+        },
+        {
+          "type": "focus",
+          "title": "Focus Exercise",
+          "exercises": [
+            {
+              "name": "Incline Dumbbell Press",
+              "sets": 4,
+              "repMin": 6,
+              "repMax": 8,
+              "rest": 150,
+              "start": 55,
+              "increment": 5,
+              "unitNote": "per dumbbell",
+              "note": "Feet flat, breathe out on the press. Add 5 lb when 4×8 is clean."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 1",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Chest-Supported Row",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "start": 90,
+              "increment": 5
+            },
+            {
+              "name": "Cable Crossover Fly",
+              "sets": 3,
+              "reps": 12,
+              "repMin": 12,
+              "repMax": 12,
+              "rest": 90,
+              "start": 30,
+              "increment": 2.5
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 2",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Neutral-Grip Lat Pulldown",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "start": 120,
+              "increment": 10
+            },
+            {
+              "name": "Landmine Press (half-kneeling)",
+              "sets": 3,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "perSide": true,
+              "rest": 90,
+              "start": 45,
+              "increment": 5,
+              "note": "First overhead pattern back. Stop the set if the neck joins in."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 3",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Cable Face Pull",
+              "sets": 3,
+              "reps": 15,
+              "repMin": 15,
+              "repMax": 15,
+              "start": 50,
+              "increment": 5,
+              "note": "Light. Elbows high, chin neutral."
+            },
+            {
+              "name": "Cable Triceps Pushdown",
+              "sets": 3,
+              "reps": 12,
+              "repMin": 12,
+              "repMax": 12,
+              "rest": 60,
+              "start": 55,
+              "increment": 5
+            }
+          ]
+        },
+        {
+          "type": "core",
+          "title": "Core + Grip",
+          "exercises": [
+            {
+              "name": "Cable Crunch",
+              "sets": 3,
+              "reps": 12,
+              "repMin": 12,
+              "repMax": 12,
+              "start": 88,
+              "increment": 5
+            },
+            {
+              "name": "Farmer Carry",
+              "sets": 3,
+              "reps": "30 m",
+              "timed": true,
+              "start": 70,
+              "increment": 5,
+              "unitNote": "per hand",
+              "rest": 60,
+              "note": "Grip and trunk. Tall, no shrug."
+            }
+          ]
+        },
+        {
+          "type": "cooldown",
+          "title": "Cooldown",
+          "exercises": [
+            {
+              "name": "Incline walk, easy (zone 2)",
+              "sets": 1,
+              "reps": "10 min",
+              "timed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekday": 3,
+      "name": "Golf Mobility — Full 25 + Zone 2",
+      "category": "golf-mobility",
+      "cardio": true,
+      "blocks": [
+        {
+          "type": "cardio",
+          "title": "Zone 2",
+          "exercises": [
+            {
+              "name": "Incline walk / bike / outdoor — HR 110–125",
+              "sets": 1,
+              "reps": "30 min",
+              "timed": true,
+              "note": "Full-sentence pace. Zone 2 only until hematocrit is confirmed ≤ 50."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Daily 8",
+          "exercises": [
+            {
+              "name": "Pelvic Tilt in golf posture — slow 3-count each way",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "note": "RED: S-posture + 'shake-and-bake' tilt. Hands on hips, hinge to address, tilt the belt buckle up then down over a slow 3-count with the shoulders dead still. Smooth beats big. Finish each set holding neutral for 5 s."
+            },
+            {
+              "name": "Dead Bug with posterior tilt hold",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "S-posture fix: low back pressed flat the entire time, exhale as the leg extends. This is the anterior core that holds the pelvis neutral at address."
+            },
+            {
+              "name": "Half-Kneeling Hip Flexor Stretch + posterior tilt",
+              "sets": 1,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Squeeze the back glute, tuck the pelvis, then lean. Tight hip flexors pull you into S-posture; this lets the pelvis go neutral."
+            },
+            {
+              "name": "Single-Leg Balance in golf posture — eyes closed",
+              "sets": 3,
+              "reps": "20 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "RED: 0–5 s both sides. Golf posture, club across chest. Eyes closed; open them only to save it, then close again. Log your best hold each side in the weekly numbers. Target: 16 s."
+            },
+            {
+              "name": "Hip Airplanes (hand on wall → hands free)",
+              "sets": 1,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Single-leg hinge, open and close the pelvis over the stance leg. Balance and pelvic control in one drill."
+            },
+            {
+              "name": "Pelvis-Anchored Torso Rotation (hips against a wall or bench)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: torso rotation improves when the pelvis is held — so hold it. Hips pinned to the wall, club across chest, rotate the ribcage only. Equal both ways."
+            },
+            {
+              "name": "Wrist Hinge — radial/ulnar deviation with a club",
+              "sets": 2,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "note": "RED: both directions, both wrists. Hold a club by the grip, arm straight out, thumb up: hinge the clubhead toward the ceiling (radial), then toward the floor (ulnar), through the full range, slowly. Both hands. 10 each way."
+            },
+            {
+              "name": "Shoulder 90/90 External Rotation (band, light)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: ER 90° both sides, borderline. Elbow at shoulder height on a wall, rotate the forearm back. Gentle — the right side is the replaced shoulder; stay out of pain."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Balance",
+          "exercises": [
+            {
+              "name": "Single-Leg Balance on a foam pad — eyes open",
+              "sets": 2,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Unstable surface, eyes open. When 30 s is easy, close the eyes."
+            },
+            {
+              "name": "Single-Leg Stance Med-Ball Catch (partner or wall)",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Golf posture on one leg, catch and return a light ball. Balance under perturbation is what the swing actually demands."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Maintenance",
+          "exercises": [
+            {
+              "name": "Open Books (side-lying T-spine rotation)",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "90/90 Hip Switches",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "World's Greatest Stretch",
+              "sets": 1,
+              "reps": 5,
+              "repMin": 5,
+              "repMax": 5,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Pigeon / Figure-4",
+              "sets": 1,
+              "reps": "45 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Thoracic Extension over Foam Roller",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true
+            },
+            {
+              "name": "Facing-Wall Slides (lat reach)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true
+            },
+            {
+              "name": "Overhead Deep Squat Hold (club overhead)",
+              "sets": 1,
+              "reps": 5,
+              "repMin": 5,
+              "repMax": 5,
+              "bodyweight": true,
+              "note": "Your best test. Keep it."
+            },
+            {
+              "name": "Wrist / Forearm Extensor Stretch",
+              "sets": 1,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true
+            },
+            {
+              "name": "Crocodile Breathing (prone, belly to floor)",
+              "sets": 1,
+              "reps": "2 min",
+              "timed": true,
+              "bodyweight": true,
+              "note": "Slow nasal breathing into the lower back. The parasympathetic reset."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Optional",
+          "exercises": [
+            {
+              "name": "Hotworx or sauna (after, not instead)",
+              "sets": 1,
+              "reps": "—",
+              "timed": true,
+              "bodyweight": true,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekday": 4,
+      "name": "Golf Strength B — Speed + Stability",
+      "category": "golf-strength",
+      "addon": "daily8",
+      "blocks": [
+        {
+          "type": "warmup",
+          "title": "Warm-up",
+          "exercises": [
+            {
+              "name": "Bike",
+              "sets": 1,
+              "reps": "5 min",
+              "timed": true
+            },
+            {
+              "name": "Lateral Band Walk",
+              "sets": 2,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Pogo Hops",
+              "sets": 2,
+              "reps": 15,
+              "repMin": 15,
+              "repMax": 15,
+              "bodyweight": true
+            }
+          ]
+        },
+        {
+          "type": "focus",
+          "title": "Focus Exercise",
+          "exercises": [
+            {
+              "name": "Hack Squat",
+              "sets": 4,
+              "repMin": 6,
+              "repMax": 8,
+              "rest": 150,
+              "start": 330,
+              "increment": 10,
+              "note": "Exhale on the drive. Add 10 lb when 4×8 is clean."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 1 — Power",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Med-Ball Scoop Toss (low-to-high, wall)",
+              "sets": 3,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "perSide": true,
+              "start": 8,
+              "increment": 2,
+              "note": "Hinge, load the trail side, toss up and across. Max intent."
+            },
+            {
+              "name": "Lateral Lunge",
+              "sets": 3,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "perSide": true,
+              "rest": 90,
+              "start": 25,
+              "increment": 5,
+              "unitNote": "goblet",
+              "note": "Push the hips back, knee over the foot. Lead-leg bracing pattern."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 2 — Hip power",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Kettlebell Swing",
+              "sets": 3,
+              "reps": 12,
+              "repMin": 12,
+              "repMax": 12,
+              "start": 53,
+              "increment": 9,
+              "note": "Hinge, not squat. Breathe sharp on the snap — no breath-holding. Strength-power work, not cardio."
+            },
+            {
+              "name": "Lateral Bound — stick the landing (skater)",
+              "sets": 3,
+              "reps": 5,
+              "repMin": 5,
+              "repMax": 5,
+              "bodyweight": true,
+              "perSide": true,
+              "rest": 90,
+              "note": "Push off the trail leg, land on the lead leg in golf posture and hold 2 s dead still. This is the lead-side post the swing report says you never get to (pelvis turn at impact 20°, chest 11°). Balance red → hold it."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 3 — Lift + Bridge",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Cable Lift (low-to-high, half-kneeling)",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "perSide": true,
+              "start": 30,
+              "increment": 5,
+              "note": "Backswing pattern. Arms long, ribs rotate, pelvis dead still — your pelvis over-turns in the backswing (-48°) and the chest under-separates (X-factor stretch 1°). Learn to turn the ribcage on a quiet pelvis."
+            },
+            {
+              "name": "Single-Leg Stance Med-Ball Chest Pass (wall)",
+              "sets": 3,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "rest": 60,
+              "note": "Golf posture on one leg, pass and catch off the wall. Bridge test was green — balance was red, so this replaces it."
+            }
+          ]
+        },
+        {
+          "type": "core",
+          "title": "Core + Carry",
+          "exercises": [
+            {
+              "name": "Bird Dog (slow, 3-s hold)",
+              "sets": 3,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Suitcase Carry",
+              "sets": 3,
+              "reps": "30 m",
+              "timed": true,
+              "perSide": true,
+              "start": 50,
+              "increment": 5,
+              "rest": 45,
+              "note": "One hand. Don't lean. Lateral core for the finish position."
+            }
+          ]
+        },
+        {
+          "type": "cooldown",
+          "title": "Cooldown",
+          "exercises": [
+            {
+              "name": "Incline walk, easy (zone 2)",
+              "sets": 1,
+              "reps": "10 min",
+              "timed": true
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Optional — Simulator speed",
+          "exercises": [
+            {
+              "name": "Over-speed swings (driver or speed stick), max intent",
+              "sets": 3,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "bodyweight": true,
+              "perSide": true,
+              "optional": true,
+              "note": "Only if the neck is quiet. 60 s between sets. Lead side and trail side both — symmetry protects the spine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekday": 5,
+      "name": "Lower — Hinge + Quad",
+      "category": "lift",
+      "blocks": [
+        {
+          "type": "warmup",
+          "title": "Warm-up",
+          "exercises": [
+            {
+              "name": "Bike",
+              "sets": 1,
+              "reps": "5 min",
+              "timed": true
+            },
+            {
+              "name": "Dead Bug",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true
+            },
+            {
+              "name": "Bodyweight RDL",
+              "sets": 2,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true
+            },
+            {
+              "name": "Couch Stretch",
+              "sets": 1,
+              "reps": "60 s/side",
+              "timed": true
+            }
+          ]
+        },
+        {
+          "type": "focus",
+          "title": "Focus Exercise",
+          "exercises": [
+            {
+              "name": "Dumbbell Romanian Deadlift",
+              "sets": 4,
+              "repMin": 6,
+              "repMax": 8,
+              "rest": 150,
+              "start": 70,
+              "increment": 5,
+              "unitNote": "per dumbbell",
+              "note": "Hinge to mid-shin, back flat, breathe out on the way up."
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 1",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Machine Leg Press",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "start": 280,
+              "increment": 10,
+              "note": "Tempo 3-1-1."
+            },
+            {
+              "name": "Seated Leg Curl",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "rest": 90,
+              "start": 110,
+              "increment": 5
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 2",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Barbell Hip Thrust",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "start": 190,
+              "increment": 10
+            },
+            {
+              "name": "Walking Lunge",
+              "sets": 3,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "perSide": true,
+              "rest": 90,
+              "start": 25,
+              "increment": 5,
+              "unitNote": "per dumbbell"
+            }
+          ]
+        },
+        {
+          "type": "superset",
+          "title": "Superset 3",
+          "rounds": 3,
+          "exercises": [
+            {
+              "name": "Leg Extension",
+              "sets": 3,
+              "reps": 12,
+              "repMin": 12,
+              "repMax": 12,
+              "start": 100,
+              "increment": 10
+            },
+            {
+              "name": "Standing Calf Raise",
+              "sets": 3,
+              "reps": 12,
+              "repMin": 12,
+              "repMax": 12,
+              "rest": 60,
+              "start": 100,
+              "increment": 10
+            }
+          ]
+        },
+        {
+          "type": "core",
+          "title": "Core",
+          "exercises": [
+            {
+              "name": "Ab Rollout",
+              "sets": 3,
+              "repMin": 6,
+              "repMax": 8,
+              "bodyweight": true
+            },
+            {
+              "name": "Landmine Rotation",
+              "sets": 3,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "perSide": true,
+              "start": 27.5,
+              "increment": 2.5,
+              "rest": 45
+            }
+          ]
+        },
+        {
+          "type": "cooldown",
+          "title": "Cooldown",
+          "exercises": [
+            {
+              "name": "Incline walk, easy (zone 2)",
+              "sets": 1,
+              "reps": "10 min",
+              "timed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekday": 6,
+      "name": "Zone 2 + Golf Mobility + Weekly Numbers",
+      "category": "golf-mobility",
+      "cardio": true,
+      "blocks": [
+        {
+          "type": "cardio",
+          "title": "Zone 2",
+          "exercises": [
+            {
+              "name": "Outdoor walk / incline treadmill — HR 110–125",
+              "sets": 1,
+              "reps": "40 min",
+              "timed": true
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Daily 8",
+          "exercises": [
+            {
+              "name": "Pelvic Tilt in golf posture — slow 3-count each way",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "note": "RED: S-posture + 'shake-and-bake' tilt. Hands on hips, hinge to address, tilt the belt buckle up then down over a slow 3-count with the shoulders dead still. Smooth beats big. Finish each set holding neutral for 5 s."
+            },
+            {
+              "name": "Dead Bug with posterior tilt hold",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "S-posture fix: low back pressed flat the entire time, exhale as the leg extends. This is the anterior core that holds the pelvis neutral at address."
+            },
+            {
+              "name": "Half-Kneeling Hip Flexor Stretch + posterior tilt",
+              "sets": 1,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Squeeze the back glute, tuck the pelvis, then lean. Tight hip flexors pull you into S-posture; this lets the pelvis go neutral."
+            },
+            {
+              "name": "Single-Leg Balance in golf posture — eyes closed",
+              "sets": 3,
+              "reps": "20 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "RED: 0–5 s both sides. Golf posture, club across chest. Eyes closed; open them only to save it, then close again. Log your best hold each side in the weekly numbers. Target: 16 s."
+            },
+            {
+              "name": "Hip Airplanes (hand on wall → hands free)",
+              "sets": 1,
+              "reps": 6,
+              "repMin": 6,
+              "repMax": 6,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Single-leg hinge, open and close the pelvis over the stance leg. Balance and pelvic control in one drill."
+            },
+            {
+              "name": "Pelvis-Anchored Torso Rotation (hips against a wall or bench)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: torso rotation improves when the pelvis is held — so hold it. Hips pinned to the wall, club across chest, rotate the ribcage only. Equal both ways."
+            },
+            {
+              "name": "Wrist Hinge — radial/ulnar deviation with a club",
+              "sets": 2,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "note": "RED: both directions, both wrists. Hold a club by the grip, arm straight out, thumb up: hinge the clubhead toward the ceiling (radial), then toward the floor (ulnar), through the full range, slowly. Both hands. 10 each way."
+            },
+            {
+              "name": "Shoulder 90/90 External Rotation (band, light)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "YELLOW: ER 90° both sides, borderline. Elbow at shoulder height on a wall, rotate the forearm back. Gentle — the right side is the replaced shoulder; stay out of pain."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Balance",
+          "exercises": [
+            {
+              "name": "Single-Leg Balance on a foam pad — eyes open",
+              "sets": 2,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Unstable surface, eyes open. When 30 s is easy, close the eyes."
+            },
+            {
+              "name": "Single-Leg Stance Med-Ball Catch (partner or wall)",
+              "sets": 2,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true,
+              "note": "Golf posture on one leg, catch and return a light ball. Balance under perturbation is what the swing actually demands."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Maintenance",
+          "exercises": [
+            {
+              "name": "Open Books (side-lying T-spine rotation)",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "90/90 Hip Switches",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "World's Greatest Stretch",
+              "sets": 1,
+              "reps": 5,
+              "repMin": 5,
+              "repMax": 5,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Pigeon / Figure-4",
+              "sets": 1,
+              "reps": "45 s",
+              "timed": true,
+              "bodyweight": true,
+              "perSide": true
+            },
+            {
+              "name": "Thoracic Extension over Foam Roller",
+              "sets": 1,
+              "reps": 8,
+              "repMin": 8,
+              "repMax": 8,
+              "bodyweight": true
+            },
+            {
+              "name": "Facing-Wall Slides (lat reach)",
+              "sets": 1,
+              "reps": 10,
+              "repMin": 10,
+              "repMax": 10,
+              "bodyweight": true
+            },
+            {
+              "name": "Overhead Deep Squat Hold (club overhead)",
+              "sets": 1,
+              "reps": 5,
+              "repMin": 5,
+              "repMax": 5,
+              "bodyweight": true,
+              "note": "Your best test. Keep it."
+            },
+            {
+              "name": "Wrist / Forearm Extensor Stretch",
+              "sets": 1,
+              "reps": "30 s",
+              "timed": true,
+              "bodyweight": true
+            },
+            {
+              "name": "Crocodile Breathing (prone, belly to floor)",
+              "sets": 1,
+              "reps": "2 min",
+              "timed": true,
+              "bodyweight": true,
+              "note": "Slow nasal breathing into the lower back. The parasympathetic reset."
+            }
+          ]
+        },
+        {
+          "type": "mobility",
+          "title": "Weekly numbers + simulator",
+          "exercises": [
+            {
+              "name": "Log weight (7-day avg), waist, BP readings, sleep — Scoreboard tab",
+              "sets": 1,
+              "reps": "—",
+              "timed": true,
+              "bodyweight": true
+            },
+            {
+              "name": "Simulator practice (optional) — tempo and contact, not speed",
+              "sets": 1,
+              "reps": "—",
+              "timed": true,
+              "bodyweight": true,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekday": 0,
+      "name": "Rest",
+      "category": "rest",
+      "rest": true,
+      "blocks": [
+        {
+          "type": "mobility",
+          "title": "Rest day",
+          "exercises": [
+            {
+              "name": "Daily 8 still happens. Heat or sauna optional.",
+              "sets": 1,
+              "reps": "—",
+              "timed": true,
+              "bodyweight": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

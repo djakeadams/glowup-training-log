@@ -61,6 +61,8 @@ button.btn.danger{background:rgba(224,82,96,.15);color:var(--red);border:1px sol
 .timer{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--teal);color:#fff;border-radius:14px;padding:12px 16px;display:none;align-items:center;justify-content:space-between;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .timer.on{display:flex}
 .timer b{font-size:26px;font-variant-numeric:tabular-nums}
+.timer.flash{background:var(--gold);color:#1a1200;animation:flash .5s ease-in-out 6}
+@keyframes flash{50%{background:#fff}}
 .timer button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--card2);border-radius:12px;padding:10px}
@@ -81,6 +83,11 @@ svg.chart{width:100%;height:160px;display:block}
 .sb .k{font-size:14px}
 .sb .t{font-size:12px;color:var(--muted)}
 .sb input{width:90px;text-align:center}
+button.demo{background:rgba(20,163,161,.14);color:var(--teal2);border:1px solid rgba(20,163,161,.35);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;width:100%;max-width:520px}
+.modal .media{margin-top:10px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.modal .media iframe,.modal .media video{width:100%;height:100%;display:block}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 14px;border-radius:10px;font-size:13px;z-index:20;display:none}
 .toast.on{display:block}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}

@@ -2,7 +2,8 @@
    Data model (portable; same shape a future cloud/API version will use):
    state = { programs:{[id]:Program}, activeProgramId, logs:[SessionLog], weekly:{[weekKey]:Scoreboard}, draft:SessionLog|null }
    Program  = { id, name, start:"YYYY-MM-DD", weeks, deloadWeek, gates:[], days:[{ weekday:0-6, name, cardio?, rest?, blocks:[{type,title,rounds?,exercises:[Exercise]}] }] }
-   Exercise = { name, sets, reps|repMin+repMax, rest, start, increment, perSide?, timed?, bodyweight?, note?, unitNote? }
+   Exercise = { name, sets, reps|repMin+repMax, rest, start, increment, perSide?, timed?, bodyweight?, note?, unitNote?, video? (YouTube URL or mp4) }
+   Program may also carry videos:{[exerciseName]:url} so clips can be added without editing each day.
    SessionLog = { id, date, programId, dayName, week, startedAt, finishedAt, exercises:[{ name, blockType, target:{repMin,repMax}, sets:[{reps,weight,done}] }], notes }
 */
 (() => {
@@ -44,25 +45,63 @@ function suggest(ex) {
 }
 
 // ---------- draft session ----------
-function newDraft(prog, day, iso) {
+const CATS = { lift: "Lift", "golf-strength": "Golf Strength", "golf-mobility": "Golf Mobility", cardio: "Zone 2", rest: "Rest" };
+function catOf(x) { return (x && x.category) || (x && x.cardio ? "cardio" : x && x.rest ? "rest" : "lift"); }
+function catPill(c) { return el("span", { class: "pill " + ({ "golf-strength": "gold", "golf-mobility": "green", cardio: "teal", lift: "teal" }[c] || "") }, CATS[c] || c); }
+function addonById(prog, id) { return (prog.addons || []).find(a => a.id === id) || null; }
+function newDraft(prog, day, iso, opts = {}) {
   const wk = weekOf(prog, iso);
   const deload = prog.deloadWeek && wk === prog.deloadWeek;
   const exercises = [];
-  for (const b of day.blocks) for (const ex of b.exercises) {
+  let blocks = day.blocks.slice();
+  const addon = opts.addon ? addonById(prog, opts.addon) : null;
+  if (addon) { const wi = blocks.findIndex(b => b.type === "warmup"); const ab = addon.blocks.map(b => Object.assign({}, b, { title: addon.blocks.length > 1 ? addon.name.replace("Golf Mobility — ", "Mobility: ") + " — " + b.title : addon.name })); blocks = wi >= 0 ? [...blocks.slice(0, wi + 1), ...ab, ...blocks.slice(wi + 1)] : [...ab, ...blocks]; }
+  for (const b of blocks) for (const ex of b.exercises) {
     let sets = ex.sets || 1; if (deload && b.type === "superset" && sets > 2) sets = 2;
     const sug = suggest(ex);
     exercises.push({ name: ex.name, blockType: b.type, blockTitle: b.title, target: { repMin: ex.repMin ?? ex.reps, repMax: ex.repMax ?? ex.reps, label: targetReps(ex) }, rest: ex.rest || null, timed: !!ex.timed, bodyweight: !!ex.bodyweight, perSide: !!ex.perSide, note: ex.note || "", unitNote: ex.unitNote || "", sets: Array.from({ length: sets }, () => ({ reps: "", weight: sug && sug.weight != null ? sug.weight : "", done: false })) });
   }
-  return { id: uid(), date: iso, programId: prog.id, dayName: day.name, week: wk, deload, startedAt: Date.now(), finishedAt: null, exercises, notes: "" };
+  return { id: uid(), date: iso, programId: prog.id, dayName: day.name + (addon ? " + " + addon.name.replace("Golf Mobility — ", "") : ""), category: catOf(day), week: wk, deload, startedAt: Date.now(), finishedAt: null, exercises, notes: "" };
 }
+function addonAsDay(a) { return { weekday: -1, name: a.name, category: a.category || "golf-mobility", minutes: a.minutes, blocks: a.blocks }; }
+
+// ---------- settings ----------
+state.settings = Object.assign({ sound: true, keepAwake: true }, state.settings || {});
+
+// ---------- sound (Web Audio — unlocked on the first tap so iOS lets it play through earphones) ----------
+let actx = null;
+function unlockAudio() { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} }
+document.addEventListener("touchstart", unlockAudio, { passive: true }); document.addEventListener("click", unlockAudio);
+function tone(freq, t0, dur, vol) { const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.05); }
+function ding() { if (!state.settings.sound) return; try { unlockAudio(); const t = actx.currentTime; tone(880, t, 0.18, 0.6); tone(1175, t + 0.22, 0.18, 0.6); tone(1568, t + 0.44, 0.35, 0.7); } catch (e) {} }
+function countdownBlip() { if (!state.settings.sound) return; try { unlockAudio(); tone(660, actx.currentTime, 0.08, 0.3); } catch (e) {} }
+
+// ---------- wake lock (keeps the screen on during a session so the timer and the ding can fire) ----------
+let wakeLock = null;
+async function keepAwake(on) { try { if (on && state.settings.keepAwake && "wakeLock" in navigator) { if (!wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } } else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (e) { wakeLock = null; } }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { if (state.draft) keepAwake(true); if (tInt) tick(); } });
 
 // ---------- rest timer ----------
-let tEnd = 0, tInt = null;
-function startTimer(sec) { if (!sec) return; tEnd = Date.now() + sec * 1000; $("#timer").classList.add("on"); document.body.classList.add("timer-on"); clearInterval(tInt); tInt = setInterval(tick, 250); tick(); }
-function tick() { const left = Math.max(0, Math.round((tEnd - Date.now()) / 1000)); $("#timerV").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (left <= 0) { stopTimer(); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } }
-function stopTimer() { clearInterval(tInt); $("#timer").classList.remove("on"); document.body.classList.remove("timer-on"); }
-$("#timerAdd").onclick = () => { tEnd += 30000; tick(); };
+let tEnd = 0, tInt = null, lastBlip = -1;
+function startTimer(sec) { if (!sec) return; tEnd = Date.now() + sec * 1000; lastBlip = -1; $("#timer").classList.remove("flash"); $("#timer").classList.add("on"); document.body.classList.add("timer-on"); clearInterval(tInt); tInt = setInterval(tick, 250); tick(); }
+function tick() { const left = Math.max(0, Math.round((tEnd - Date.now()) / 1000)); $("#timerV").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (left <= 3 && left > 0 && left !== lastBlip) { lastBlip = left; countdownBlip(); } if (left <= 0) { clearInterval(tInt); tInt = null; ding(); if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 400]); $("#timerV").textContent = "GO"; $("#timer").classList.add("flash"); setTimeout(stopTimer, 4000); } }
+function stopTimer() { clearInterval(tInt); tInt = null; $("#timer").classList.remove("on", "flash"); document.body.classList.remove("timer-on"); }
+$("#timerAdd").onclick = () => { tEnd += 30000; if (!tInt) { tInt = setInterval(tick, 250); $("#timer").classList.remove("flash"); } tick(); };
 $("#timerStop").onclick = stopTimer;
+
+// ---------- exercise how-to clips ----------
+function ytId(url) { const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/); return m ? m[1] : null; }
+function demoUrl(name) { const prog = program(); const ex = findProgramExercise(name); return (ex && ex.video) || (prog && prog.videos && prog.videos[name]) || null; }
+function openDemo(name) {
+  const url = demoUrl(name);
+  if (!url) { window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " exercise form"), "_blank"); return; }
+  const id = ytId(url);
+  const media = id ? el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0", allow: "autoplay; encrypted-media; picture-in-picture", allowfullscreen: "", frameborder: "0" }) : el("video", { src: url, controls: "", autoplay: "", playsinline: "", loop: "" });
+  const close = () => overlay.remove();
+  const overlay = el("div", { class: "overlay", onclick: (e) => { if (e.target === overlay) close(); } }, el("div", { class: "modal" }, el("div", { class: "row" }, el("b", {}, name), el("button", { class: "btn small secondary", onclick: close }, "Close")), el("div", { class: "media" }, media)));
+  document.body.append(overlay);
+}
+function demoBtn(name) { return el("button", { class: "demo", onclick: (e) => { e.stopPropagation(); openDemo(name); } }, demoUrl(name) ? "▶ How-to" : "▶ Find demo"); }
 
 // ---------- views ----------
 let view = "today", progressEx = null, scoreWeek = null;
@@ -76,29 +115,41 @@ function vToday() {
   if (state.draft) return vSession();
   const iso = today(); const day = dayFor(prog, iso);
   const card = el("div", { class: "card" }, el("h2", {}, fmtDate(iso)), el("h3", {}, day ? day.name : "No session scheduled"));
+  if (day) card.querySelector("h3").append(" ", catPill(catOf(day)));
   if (day && !day.rest) {
     card.append(el("p", { class: "muted" }, summarize(day)));
-    card.append(el("button", { class: "btn", onclick: () => { state.draft = newDraft(prog, day, iso); save(); render(); } }, "Start session"));
-  } else card.append(el("p", { class: "muted" }, "Rest. Heat or sauna optional. Neck protocol twice."));
+    const dflt = day.addon ? addonById(prog, day.addon) : null;
+    card.append(el("button", { class: "btn", onclick: () => { state.draft = newDraft(prog, day, iso, { addon: day.addon }); save(); render(); } }, dflt ? "Start session (+ " + dflt.name.replace("Golf Mobility — ", "") + ")" : "Start session"));
+    const others = (prog.addons || []).filter(a => a.id !== day.addon);
+    others.forEach(a => card.append(el("button", { class: "btn secondary small", style: "margin-top:8px;margin-right:6px", onclick: () => { state.draft = newDraft(prog, day, iso, { addon: a.id }); save(); render(); } }, "Start + " + a.name.replace("Golf Mobility — ", "") + " (" + a.minutes + " min)")));
+    if (dflt) card.append(el("button", { class: "btn secondary small", style: "margin-top:8px", onclick: () => { state.draft = newDraft(prog, day, iso); save(); render(); } }, "Start without mobility"));
+  } else card.append(el("p", { class: "muted" }, "Rest. Heat or sauna optional. Daily 8 still happens."));
+  if (day && day.cardio) card.append(el("div", { class: "gate" }, "Zone 2 band: HR 110–125. Full sentences, nose breathing possible. Ceiling 130 until the BP review."));
   V.append(card);
   if (prog.gates && prog.gates.length) { const g = el("div", { class: "card" }, el("h2", {}, "Gates in force")); prog.gates.forEach(t => g.append(el("div", { class: "gate" }, t))); V.append(g); }
   const other = el("div", { class: "card" }, el("h2", {}, "Run a different session"));
-  prog.days.filter(d => !d.rest).forEach(d => other.append(el("button", { class: "btn secondary", style: "margin:4px 0", onclick: () => { state.draft = newDraft(prog, d, iso); save(); render(); } }, d.name)));
+  const groups = {}; prog.days.filter(d => !d.rest).forEach(d => { (groups[catOf(d)] = groups[catOf(d)] || []).push(d); });
+  (prog.addons || []).forEach(a => { (groups["golf-mobility"] = groups["golf-mobility"] || []).push(addonAsDay(a)); });
+  ["golf-strength", "lift", "golf-mobility", "cardio"].filter(c => groups[c]).forEach(c => {
+    other.append(el("div", { class: "muted", style: "margin:10px 0 4px;font-size:11px;letter-spacing:.6px;text-transform:uppercase" }, CATS[c]));
+    groups[c].forEach(d => other.append(el("button", { class: "btn secondary", style: "margin:4px 0;text-align:left", onclick: () => { state.draft = newDraft(prog, d, iso, { addon: d.addon }); save(); render(); } }, d.name + (d.addon ? "  (+ Daily 8)" : "") + (d.minutes ? "  · " + d.minutes + " min" : ""))));
+  });
+  other.append(el("p", { class: "muted", style: "font-size:12px;margin-top:8px" }, "Golf Strength counts as a lifting session. Mobility counts separately. Sub any day for any other — the log records what you actually did."));
   V.append(other);
   const wk = weekStats(mondayOf(iso));
-  V.append(el("div", { class: "card" }, el("h2", {}, "This week"), el("div", { class: "grid2" }, stat(wk.lifts + " / 4", "Lifting sessions"), stat(wk.zone2 + " min", "Zone 2 incl. cooldowns"), stat(wk.sets, "Working sets done"), stat(wk.prs, "PRs set"))));
+  V.append(el("div", { class: "card" }, el("h2", {}, "This week"), el("div", { class: "grid2" }, stat(wk.lifts + " / 4", "Lifting (incl. golf strength)"), stat(wk.golfStrength + " / 2", "Golf strength"), stat(wk.mobility, "Golf mobility sessions"), stat(wk.zone2 + " min", "Zone 2 incl. cooldowns"))));
 }
 function summarize(day) { const f = day.blocks.find(b => b.type === "focus"); const ss = day.blocks.filter(b => b.type === "superset").length; return (f ? "Focus: " + f.exercises[0].name + " · " : "") + (ss ? ss + " supersets · " : "") + day.blocks.reduce((n, b) => n + b.exercises.length, 0) + " movements"; }
 function stat(v, l) { return el("div", { class: "stat" }, el("div", { class: "v" }, String(v)), el("div", { class: "l" }, l)); }
 
 function vSession() {
-  const d = state.draft;
-  V.append(el("div", { class: "card" }, el("div", { class: "row" }, el("div", {}, el("h2", {}, fmtDate(d.date) + " · Week " + d.week + (d.deload ? " · DELOAD (2 sets)" : "")), el("h3", {}, d.dayName)), el("button", { class: "btn small danger", onclick: () => { if (confirm("Discard this session?")) { state.draft = null; save(); render(); } } }, "Discard"))));
+  const d = state.draft; keepAwake(true);
+  V.append(el("div", { class: "card" }, el("div", { class: "row" }, el("div", {}, el("h2", {}, fmtDate(d.date) + " · Week " + d.week + (d.deload ? " · DELOAD (2 sets)" : "")), el("h3", {}, d.dayName)), el("button", { class: "btn small danger", onclick: () => { if (confirm("Discard this session?")) { state.draft = null; save(); stopTimer(); keepAwake(false); render(); } } }, "Discard"))));
   let lastBlock = null, wrap = null;
   d.exercises.forEach((ex, xi) => {
     if (ex.blockTitle !== lastBlock) { lastBlock = ex.blockTitle; wrap = el("div", { class: "block " + ex.blockType }); wrap.append(el("div", { class: "bt" }, el("span", {}, ex.blockTitle), el("span", {}, ex.blockType === "superset" ? "A → B, rest after B" : ""))); V.append(wrap); }
     const card = el("div", { class: "ex " + (ex.blockType === "superset" ? "ss" : "") });
-    card.append(el("div", { class: "name" }, ex.name));
+    card.append(el("div", { class: "row" }, el("div", { class: "name" }, ex.name), demoBtn(ex.name)));
     card.append(el("div", { class: "target" }, ex.sets.length + " × " + ex.target.label + (ex.perSide ? " / side" : "") + (ex.rest ? " · rest " + ex.rest + " s" : "")));
     const lp = lastPerf(ex.name);
     if (lp) card.append(el("div", { class: "last" }, "Last (" + fmtDate(lp.date) + "): " + lp.sets.map(s => s.reps + (s.weight !== "" && s.weight != null ? "×" + s.weight : "")).join(", ")));
@@ -125,11 +176,11 @@ function vSession() {
   V.append(el("div", { class: "card" }, el("label", { class: "f" }, "Notes"), notes, el("div", { style: "height:10px" }), el("button", { class: "btn", onclick: finishSession }, "Finish session")));
 }
 function isLastInSuperset(d, xi) { const ex = d.exercises[xi]; const next = d.exercises[xi + 1]; return !next || next.blockTitle !== ex.blockTitle; }
-function findProgramExercise(name) { const prog = program(); if (!prog) return null; for (const day of prog.days) for (const b of day.blocks) for (const ex of b.exercises) if (ex.name === name) return ex; return null; }
+function findProgramExercise(name) { const prog = program(); if (!prog) return null; for (const day of [...prog.days, ...(prog.addons || [])]) for (const b of day.blocks) for (const ex of b.exercises) if (ex.name === name) return ex; return null; }
 function finishSession() {
   const d = state.draft; const doneCount = d.exercises.reduce((n, e) => n + e.sets.filter(s => s.done).length, 0);
   if (!doneCount && !confirm("Nothing marked done. Save anyway?")) return;
-  d.finishedAt = Date.now(); const prs = countPRs(d); state.logs.push(d); state.logs.sort((a, b) => a.date.localeCompare(b.date) || a.startedAt - b.startedAt); state.draft = null; save(); stopTimer();
+  d.finishedAt = Date.now(); const prs = countPRs(d); state.logs.push(d); state.logs.sort((a, b) => a.date.localeCompare(b.date) || a.startedAt - b.startedAt); state.draft = null; save(); stopTimer(); keepAwake(false);
   toast("Saved" + (prs ? " · " + prs + " PR" + (prs > 1 ? "s" : "") : "")); view = "history"; render();
 }
 function bestE1rm(name, beforeLog) { let best = 0; for (const l of state.logs) { if (beforeLog && l.id === beforeLog.id) continue; const e = l.exercises.find(x => x.name === name); if (!e) continue; for (const s of e.sets) if (s.done) best = Math.max(best, e1rm(+s.weight, +s.reps)); } return best; }
@@ -145,15 +196,23 @@ function vProgram() {
   if (Object.keys(state.programs).length > 1) top.append(el("label", { class: "f" }, "Active program"), sel);
   const fileIn = el("input", { type: "file", accept: ".json,.csv", style: "display:none", onchange: (e) => importProgramFile(e.target.files[0]) });
   top.append(el("div", { style: "height:10px" }), el("button", { class: "btn secondary", onclick: () => fileIn.click() }, "Import program (JSON or CSV)"), fileIn);
-  top.append(el("div", { style: "height:8px" }), el("button", { class: "btn secondary", onclick: () => loadBundled(true) }, "Reload bundled program (data/program_v3.json)"));
+  top.append(el("div", { style: "height:8px" }), el("button", { class: "btn secondary", onclick: () => loadBundled(true) }, "Reload bundled programs (v4 + v3)"));
   V.append(top);
   if (prog) {
     if (prog.gates && prog.gates.length) { const g = el("div", { class: "card" }, el("h2", {}, "Gates")); prog.gates.forEach(t => g.append(el("div", { class: "gate" }, t))); V.append(g); }
     prog.days.forEach(day => {
-      const c = el("div", { class: "card" }, el("h3", {}, ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][day.weekday] + " — " + day.name));
-      day.blocks.forEach(b => { c.append(el("div", { class: "muted", style: "margin-top:8px;text-transform:uppercase;font-size:11px;letter-spacing:.6px;color:" + (b.type === "focus" ? "var(--gold)" : "") }, b.title)); b.exercises.forEach(ex => c.append(el("div", { style: "font-size:14px;padding:3px 0" }, el("b", {}, ex.name), " · " + (ex.sets || 1) + " × " + targetReps(ex) + (ex.perSide ? "/side" : "") + (ex.start != null ? " · start " + ex.start + unitLabel(ex) : "") + (ex.rest ? " · rest " + ex.rest + "s" : "")))); });
+      const c = el("div", { class: "card" }, el("h3", {}, ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][day.weekday] + " — " + day.name + " ", catPill(catOf(day))));
+      if (day.addon) c.append(el("div", { class: "muted", style: "font-size:12px" }, "Starts with the " + (addonById(prog, day.addon) || {}).name + " by default."));
+      day.blocks.forEach(b => { c.append(el("div", { class: "muted", style: "margin-top:8px;text-transform:uppercase;font-size:11px;letter-spacing:.6px;color:" + (b.type === "focus" ? "var(--gold)" : "") }, b.title)); b.exercises.forEach(ex => c.append(el("div", { class: "row", style: "font-size:14px;padding:3px 0" }, el("div", {}, el("b", {}, ex.name), " · " + (ex.sets || 1) + " × " + targetReps(ex) + (ex.perSide ? "/side" : "") + (ex.start != null ? " · start " + ex.start + unitLabel(ex) : "") + (ex.rest ? " · rest " + ex.rest + "s" : "")), demoBtn(ex.name)))); });
       V.append(c);
     });
+  }
+  const st = el("div", { class: "card" }, el("h2", {}, "Settings"));
+  const tog = (key, label, hint) => el("div", { class: "sb" }, el("div", {}, el("div", { class: "k" }, label), el("div", { class: "t" }, hint)), el("button", { class: "btn small " + (state.settings[key] ? "" : "secondary"), onclick: () => { state.settings[key] = !state.settings[key]; save(); render(); } }, state.settings[key] ? "On" : "Off"));
+  st.append(tog("sound", "Rest timer sound", "Three-note ding through the speaker or earphones when rest ends; blips at 3-2-1."), tog("keepAwake", "Keep screen awake during a session", "Required for the timer and ding — iOS pauses web apps when the screen locks."), el("div", { style: "height:8px" }), el("button", { class: "btn secondary small", onclick: () => { unlockAudio(); ding(); } }, "Test sound"));
+  V.append(st);
+  if (prog && prog.addons && prog.addons.length) {
+    prog.addons.forEach(a => { const c = el("div", { class: "card" }, el("h3", {}, a.name + " ", catPill(a.category || "golf-mobility")), el("div", { class: "muted" }, a.minutes + " min · run alone, or add to any session from the Today screen")); a.blocks.forEach(b => { c.append(el("div", { class: "muted", style: "margin-top:8px;text-transform:uppercase;font-size:11px;letter-spacing:.6px" }, b.title)); b.exercises.forEach(ex => c.append(el("div", { class: "row", style: "font-size:14px;padding:3px 0" }, el("div", {}, el("b", {}, ex.name), " · " + (ex.sets || 1) + " × " + targetReps(ex) + (ex.perSide ? "/side" : "")), demoBtn(ex.name)))); }); V.append(c); });
   }
   const data = el("div", { class: "card" }, el("h2", {}, "Backup"));
   const bIn = el("input", { type: "file", accept: ".json", style: "display:none", onchange: (e) => { const r = new FileReader(); r.onload = () => { try { const s = JSON.parse(r.result); if (!s.programs) throw 0; state = s; save(); toast("Backup restored"); render(); } catch (x) { toast("Not a valid backup file"); } }; r.readAsText(e.target.files[0]); } });
@@ -168,7 +227,7 @@ function vHistory() {
   if (!state.logs.length) { V.append(el("div", { class: "empty" }, "No sessions logged yet.")); return; }
   [...state.logs].reverse().forEach(l => {
     const c = el("div", { class: "card" });
-    const head = el("div", { class: "row" }, el("div", {}, el("div", { class: "d" }, fmtDate(l.date) + " · Week " + l.week), el("h3", {}, l.dayName)), el("span", { class: "pill teal" }, l.exercises.reduce((n, e) => n + e.sets.filter(s => s.done).length, 0) + " sets"));
+    const head = el("div", { class: "row" }, el("div", {}, el("div", { class: "d" }, fmtDate(l.date) + " · Week " + l.week), el("h3", {}, l.dayName)), el("div", {}, catPill(logCat(l)), " ", el("span", { class: "pill teal" }, l.exercises.reduce((n, e) => n + e.sets.filter(s => s.done).length, 0) + " sets")));
     c.append(head);
     const body = el("div", { style: "display:none;margin-top:8px" });
     l.exercises.filter(e => e.sets.some(s => s.done)).forEach(e => body.append(el("div", { class: "hist" }, el("b", {}, e.name), el("div", { class: "muted" }, e.sets.filter(s => s.done).map(s => (s.reps || "✓") + (s.weight !== "" && s.weight != null && !e.bodyweight ? "×" + s.weight : "")).join("  ·  ")))));
@@ -215,13 +274,15 @@ function chart(vals, labels) {
 const SB = [
   ["breakfast", "Breakfast by 8:45 AM", "days / 7", 7], ["calories", "Calories tracked", "days / 7", 7], ["water", "1 L water on waking", "days / 7", 7], ["neck", "Neck protocol (2×/day)", "sessions / 14", 14],
   ["bp", "BP readings this week", "e.g. 148/96, 142/92, 139/90", null], ["alcohol", "Alcohol (drinks)", "target ≤ 2", null], ["lightsOut", "Lights out (typical)", "target 10:45 PM", null], ["sleep", "Average sleep (h)", "target 7+", null],
-  ["weight", "Weight, 7-day average (lb)", "target 180–182", null], ["waist", "Waist at navel (in)", "target < 36", null], ["zone2extra", "Zone 2 outside the gym (min)", "Wed + Sat walks", null]
+  ["weight", "Weight, 7-day average (lb)", "target 180–182", null], ["waist", "Waist at navel (in)", "target < 36", null], ["zone2extra", "Zone 2 outside the gym (min)", "Wed + Sat walks", null],
+  ["slBalance", "Single-leg balance, eyes closed (s) — best L / R", "TPI baseline 0–5 s · target 16 s", null], ["clubSpeed", "Clubhead speed (mph), best of 6", "Week 1 vs week 4", null]
 ];
-function weekStats(mon) { const end = addDays(mon, 6); const logs = state.logs.filter(l => l.date >= mon && l.date <= end); const lifts = logs.filter(l => !/zone 2|rest/i.test(l.dayName)).length; let sets = 0, prs = 0; for (const l of logs) { for (const e of l.exercises) sets += e.sets.filter(s => s.done).length; prs += countPRs(l); } const sb = state.weekly[mon] || {}; const zone2 = lifts * 10 + (+sb.zone2extra || 0); return { lifts, sets, prs, zone2 }; }
+function logCat(l) { return l.category || (/zone 2|mobility/i.test(l.dayName) ? "golf-mobility" : /rest/i.test(l.dayName) ? "rest" : "lift"); }
+function weekStats(mon) { const end = addDays(mon, 6); const logs = state.logs.filter(l => l.date >= mon && l.date <= end); const lifts = logs.filter(l => ["lift", "golf-strength"].includes(logCat(l))).length; const golfStrength = logs.filter(l => logCat(l) === "golf-strength").length; const mobility = logs.filter(l => logCat(l) === "golf-mobility" || / \+ (Daily 8|Full 25)/.test(l.dayName)).length; let sets = 0, prs = 0; for (const l of logs) { for (const e of l.exercises) sets += e.sets.filter(s => s.done).length; prs += countPRs(l); } const sb = state.weekly[mon] || {}; const zone2 = lifts * 10 + (+sb.zone2extra || 0); return { lifts, golfStrength, mobility, sets, prs, zone2 }; }
 function vScoreboard() {
   const mon = scoreWeek || mondayOf(today()); scoreWeek = mon; const sb = state.weekly[mon] = state.weekly[mon] || {}; const st = weekStats(mon);
   const head = el("div", { class: "card" }, el("div", { class: "row" }, el("button", { class: "btn small secondary", onclick: () => { scoreWeek = addDays(mon, -7); render(); } }, "‹"), el("div", { style: "text-align:center" }, el("h2", {}, "Week of"), el("h3", {}, fmtDate(mon))), el("button", { class: "btn small secondary", onclick: () => { scoreWeek = addDays(mon, 7); render(); } }, "›")));
-  head.append(el("div", { class: "grid2", style: "margin-top:10px" }, stat(st.lifts + " / 4", "Lifting sessions (auto)"), stat(st.zone2 + " / 150", "Zone 2 min (auto + walks)"), stat(st.sets, "Working sets (auto)"), stat(st.prs, "PRs (auto)")));
+  head.append(el("div", { class: "grid2", style: "margin-top:10px" }, stat(st.lifts + " / 4", "Lifting incl. golf strength (auto)"), stat(st.golfStrength + " / 2", "Golf strength (auto)"), stat(st.mobility + " / 6", "Golf mobility (auto)"), stat(st.zone2 + " / 150", "Zone 2 min (auto + walks)")));
   V.append(head);
   const c = el("div", { class: "card" }, el("h2", {}, "Log it"));
   SB.forEach(([k, label, hint, max]) => { const inp = el("input", { class: "f", type: max || /weight|waist|sleep|alcohol|zone2extra/.test(k) ? "number" : "text", inputmode: max ? "numeric" : "text", value: sb[k] ?? "", placeholder: max ? "0–" + max : "", oninput: (e) => { sb[k] = e.target.value; save(); } }); c.append(el("div", { class: "sb" }, el("div", {}, el("div", { class: "k" }, label), el("div", { class: "t" }, hint)), inp)); });
@@ -252,9 +313,10 @@ function csvToProgram(text, name) {
   return { id: uid(), name: name.replace(/\.csv$/i, ""), start, weeks, deloadWeek: weeks >= 4 ? weeks : null, gates: [], days: Object.values(days).concat([{ weekday: 0, name: "Rest", rest: true, blocks: [{ type: "mobility", title: "Rest day", exercises: [{ name: "Rest", sets: 1, reps: "—", bodyweight: true }] }] }].filter(x => !days[0])) };
 }
 function parseCsv(t) { const out = []; let row = [], cur = "", q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; } else if (c === '"') q = true; else if (c === ",") { row.push(cur); cur = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cur); out.push(row); row = []; cur = ""; } else cur += c; } if (cur || row.length) { row.push(cur); out.push(row); } return out.filter(r => r.some(x => x !== "")); }
-async function loadBundled(force) { try { const res = await fetch("data/program_v3.json", { cache: "no-store" }); const prog = await res.json(); if (!state.programs[prog.id] || force) { state.programs[prog.id] = prog; state.activeProgramId = prog.id; save(); if (force) toast("Program reloaded"); } } catch (e) { if (force) toast("Could not load data/program_v3.json"); } render(); }
+const BUNDLED = ["data/program_v4.json", "data/program_v3.json"];
+async function loadBundled(force) { let first = true; for (const path of BUNDLED) { try { const res = await fetch(path, { cache: "no-store" }); if (!res.ok) continue; const prog = await res.json(); if (!state.programs[prog.id] || force) { state.programs[prog.id] = prog; if (first) state.activeProgramId = prog.id; save(); } first = false; } catch (e) {} } if (force) toast(state.activeProgramId ? "Programs reloaded" : "Could not load bundled programs"); render(); }
 
 // ---------- boot ----------
-if (!state.activeProgramId) loadBundled(false); else render();
+if (!state.activeProgramId || !state.programs["winter2027-v4-golf"]) loadBundled(false); else render();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
